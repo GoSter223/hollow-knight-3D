@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #05060a;
+  color: #edf2f7;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Hollow Knight Vignette & Subtle Film Grain */
+.hk-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 52%,
+    rgba(3, 5, 10, 0.52) 82%,
+    rgba(1, 2, 5, 0.92) 100%
+  );
+}
+
+.hk-panel {
+  background: linear-gradient(180deg, rgba(12, 15, 24, 0.93) 0%, rgba(6, 8, 14, 0.97) 100%);
+  border: 1px solid rgba(214, 224, 245, 0.28);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(180, 205, 255, 0.06);
+}
+
+.hk-title-glow {
+  text-shadow: 0 0 18px rgba(235, 245, 255, 0.65), 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+@keyframes soulWave {
+  0% {
+    transform: translateX(0%) translateY(0px);
+  }
+  50% {
+    transform: translateX(-25%) translateY(-2px);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0px);
+  }
+}
+
+.animate-soul-wave {
+  animation: soulWave 2.8s ease-in-out infinite;
+}
+
+@keyframes maskPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(240, 248, 255, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(240, 248, 255, 0.85));
+  }
+}
+
+.hk-mask-active {
+  animation: maskPulse 3.2s ease-in-out infinite;
+}
+
+/* Custom scrollbar for lore/menus */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 12, 18, 0.8);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 212, 235, 0.35);
+  border-radius: 9999px;
+}
